@@ -132,11 +132,11 @@ The last step rewrites the data files in `site/`. Open `site/index.html` through
 To see what a single game changed, run `game_impact.py` after `build_games.py`:
 
 ```
-python src/game_impact.py data/games.csv src 2026 --text                # every game on the latest game day
+python src/game_impact.py data/games.csv src 2026                       # every game on the latest game day
 python src/game_impact.py data/games.csv src 2025 --game 401769076      # one game, by its id
 ```
 
-For each game it prints the Matchup Rating, each team's Game Rating, how each Team Rating and rank moved, and the ripple: which of the two teams' past opponents gained or lost the most because of the result. "Before" and "after" differ by that one game only, with every other final through the end of its day counted in both. Add `--out impact.json` to save the full detail.
+For each game it prints the Matchup Rating, each team's Game Rating, how each Team Rating and rank moved, and the ripple: which of the two teams' past opponents gained or lost the most because of the result. "Before" and "after" differ by that one game only, with every other final through the end of its day counted in both. Use `--out impact.json` for JSON output, and add `--text` to also print the report.
 
 The weekly AP and CFP rankings shown beside the TrueCFB ranking are saved in `data/polls/`, so the commands above work as they are. To refresh those files yourself, get a free key from [CollegeFootballData.com](https://collegefootballdata.com/key) and run `CFBD_API_KEY=your-key python src/fetch_polls.py data/polls` before the last step. The polls are only shown for comparison. They are never an input to a rating.
 
