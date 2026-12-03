@@ -21,7 +21,7 @@ Usage:
   --day         every game on that US game day
   --latest-day  every game on the season's most recent game day (the default)
   --out         write the results as JSON
-  --text        print the post for each game
+  --text        print the post for each game (the default without --out)
 """
 import argparse
 import json
@@ -331,7 +331,7 @@ def main():
         res = impact(s[s.day <= row.iloc[0].day], gid, F, V, teams)
         res["post"] = post_text(res)
         out.append(res)
-        if a.text:
+        if a.text or a.out is None:
             print(res["post"], f"\n[{weighted_length(res['post'])} of {MAX_POST}]\n")
     if a.out:
         json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False)
